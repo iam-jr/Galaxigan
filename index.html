@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Galaxia En Casa - Estilo Galaga</title>
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00ff00">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GalaxiaEnCasa">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score">Puntuación: <span id="score">0</span></div>
+            <div class="lives">Vidas: <span id="lives">3</span></div>
+            <div class="level">Nivel: <span id="level">1</span></div>
+            <button id="pauseBtn" class="pause-control" type="button">PAUSA</button>
+        </div>
+
+        <div class="start-screen active" id="startScreen">
+            <h2>GALAXIA EN CASA</h2>
+            <p class="start-badge">High Score 4750 pts | Nivel 10</p>
+            <a class="start-banner" href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar Google">
+                <span class="start-banner-image" aria-hidden="true"></span>
+                <span class="start-banner-overlay">
+                    <span>Google</span>
+                    <small>Visitar sitio</small>
+                </span>
+            </a>
+            <section class="start-instructions" aria-labelledby="startInstructionsTitle">
+                <h3 id="startInstructionsTitle">Instrucciones</h3>
+                <ul>
+                    <li>Mueve la nave con el mouse o el dedo.</li>
+                    <li>Dispara con clic derecho o tocando la pantalla.</li>
+                    <li>Usa las flechas para moverte, ESPACIO para disparar y P para pausar.</li>
+                    <li>Pulsa PAUSA para pausar o reanudar la partida.</li>
+                </ul>
+            </section>
+            <button id="startGameBtn">Entrar a Jugar</button>
+        </div>
+
+        <div class="game-canvas-wrap">
+            <canvas id="gameCanvas"></canvas>
+            <div class="pause-overlay" id="pauseOverlay" aria-label="Partida pausada">
+                <h2>PAUSA</h2>
+                <button id="restartGameBtn" class="restart-control" type="button">Empezar de Nuevo</button>
+            </div>
+        </div>
+        <div class="game-over" id="gameOver">
+            <h2>GAME OVER</h2>
+            <p>Puntuación Final: <span id="finalScore">0</span></p>
+            <p>Nivel Alcanzado: <span id="finalLevel">1</span> | Vidas Restantes: <span id="finalLives">0</span></p>
+            <h3>Tabla de Posiciones</h3>
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>High Score</th>
+                        <th>Codigo</th>
+                    </tr>
+                </thead>
+                <tbody id="endLeaderboardBody"></tbody>
+            </table>
+            <button id="restartBtn">Nueva Partida</button>
+        </div>
+        <div class="instructions">
+            <h3>Controles:</h3>
+            <p>Mouse/touch mueve la nave | Clic derecho o toque dispara | Boton PAUSA en pantalla | Flechas/ESPACIO/P tambien funcionan</p>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
