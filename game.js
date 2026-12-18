@@ -114,8 +114,15 @@ function resizeCanvas() {
     const isTablet = viewport.width > 760 && viewport.width <= 1024;
     const viewportWidth = Math.max(280, Math.floor(viewport.width));
     const headerHeight = document.querySelector('.game-header')?.offsetHeight || 0;
-    const reservedVerticalSpace = isPhone ? 10 : 20;
-    const availableHeight = Math.max(200, Math.floor(viewport.height - headerHeight - reservedVerticalSpace));
+    const bannerHeight = document.querySelector('.game-banner')?.offsetHeight || 0;
+    const container = document.querySelector('.game-container');
+    const containerStyles = container ? getComputedStyle(container) : null;
+    const containerPaddingTop = containerStyles ? parseFloat(containerStyles.paddingTop) : 0;
+    const containerPaddingBottom = containerStyles ? parseFloat(containerStyles.paddingBottom) : 0;
+    const reservedVerticalSpace = isPhone ? 54 + bannerHeight : 20;
+    const availableHeight = Math.max(200, Math.floor(
+        viewport.height - headerHeight - containerPaddingTop - containerPaddingBottom - reservedVerticalSpace
+    ));
     const horizontalInset = (isPhone || isTablet) ? 0 : 8;
     const maxWidth = Math.max(280, viewportWidth - horizontalInset);
     const maxHeight = (isPhone || isTablet) ? availableHeight : Math.min(700, availableHeight);
