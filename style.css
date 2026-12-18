@@ -711,7 +711,4 @@ body {
         padding: 2px;
     }
 
-    .game-banner {
-        height: clamp(50px, 8dvh, 60px);
-    }
 }
