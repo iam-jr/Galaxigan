@@ -1,7 +1,7 @@
 {
-  "name": "Galaxia En Casa",
-  "short_name": "GalaxiaEnCasa",
-  "description": "Juego estilo Galaga - Defiende la galaxia desde casa",
+  "name": "Galaxigan",
+  "short_name": "Galaxigan",
+  "description": "Juego de arcade - Defiende la galaxia",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "portrait",
