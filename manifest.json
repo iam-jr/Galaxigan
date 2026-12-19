@@ -7,7 +7,7 @@
   "display_override": ["fullscreen", "standalone"],
   "orientation": "portrait",
   "background_color": "#000428",
-  "theme_color": "#00ff00",
+  "theme_color": "#000428",
   "icons": [
     {
       "src": "icon.svg",
