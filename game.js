@@ -3,6 +3,13 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 canvas.width = 1000;
 canvas.height = 700;
+const stars = Array.from({ length: 50 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: Math.random() < 0.2 ? 2 : 1,
+    speed: 0.008 + Math.random() * 0.022
+}));
+const starfieldStartedAt = performance.now();
 
 // Variables del juego
 let score = 0;
@@ -995,11 +1002,12 @@ function draw() {
 
     // Dibujar estrellas de fondo
     ctx.fillStyle = '#fff';
-    for (let i = 0; i < 50; i++) {
-        const x = (i * 137) % canvas.width;
-        const y = (i * 251 + Date.now() * 0.02) % canvas.height;
-        ctx.fillRect(x, y, 2, 2);
-    }
+    const starfieldElapsed = performance.now() - starfieldStartedAt;
+    stars.forEach(star => {
+        const x = star.x * canvas.width;
+        const y = (star.y * canvas.height + starfieldElapsed * star.speed) % canvas.height;
+        ctx.fillRect(x, y, star.size, star.size);
+    });
 
     // Dibujar jugador
     drawPlayer();
