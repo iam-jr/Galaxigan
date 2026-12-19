@@ -483,7 +483,7 @@ body {
         margin: 0;
         gap: 8px;
         padding-top: calc(env(safe-area-inset-top) + 10px);
-        padding-bottom: calc(6px + env(safe-area-inset-bottom));
+        padding-bottom: 0;
     }
 
     .game-header {
