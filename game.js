@@ -124,7 +124,7 @@ function resizeCanvas() {
     const containerStyles = container ? getComputedStyle(container) : null;
     const containerPaddingTop = containerStyles ? parseFloat(containerStyles.paddingTop) : 0;
     const containerPaddingBottom = containerStyles ? parseFloat(containerStyles.paddingBottom) : 0;
-    const reservedVerticalSpace = isPhone ? 54 + bannerHeight : 20;
+    const reservedVerticalSpace = isPhone ? 20 + bannerHeight : 20;
     const availableHeight = Math.max(200, Math.floor(
         viewport.height - headerHeight - containerPaddingTop - containerPaddingBottom - reservedVerticalSpace
     ));
