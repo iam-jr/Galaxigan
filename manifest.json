@@ -3,7 +3,7 @@
   "short_name": "Galaxigan",
   "description": "Juego de arcade - Defiende la galaxia",
   "start_url": "./index.html",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000428",
   "theme_color": "#00ff00",
