@@ -67,8 +67,6 @@ let currentPlayerId = '';
 
 const highScoreEl = document.getElementById('highScore');
 const startScreenEl = document.getElementById('startScreen');
-const startLeaderboardBodyEl = document.getElementById('startLeaderboardBody');
-const endLeaderboardBodyEl = document.getElementById('endLeaderboardBody');
 const startGameBtn = document.getElementById('startGameBtn');
 const restartBtn = document.getElementById('restartBtn');
 const restartGameBtn = document.getElementById('restartGameBtn');
@@ -449,29 +447,6 @@ function updateHighScoreDisplay() {
     }
 }
 
-function renderLeaderboard(targetBody) {
-    if (!targetBody) return;
-
-    const rows = leaderboard
-        .slice(0, 8)
-        .map((entry, index) => (
-            `<tr>
-                <td>${index + 1}</td>
-                <td>${entry.name || 'Jugador'}</td>
-                <td>${entry.score}</td>
-                <td>${entry.playerId || '000'}</td>
-            </tr>`
-        ))
-        .join('');
-
-    targetBody.innerHTML = rows || '<tr><td colspan="4">Sin puntajes todavia</td></tr>';
-}
-
-function renderAllLeaderboards() {
-    renderLeaderboard(startLeaderboardBodyEl);
-    renderLeaderboard(endLeaderboardBodyEl);
-}
-
 function addScoreToLeaderboard(name = 'Jugador', playerId = '000') {
     const newEntry = {
         name,
@@ -498,7 +473,6 @@ function addScoreToLeaderboard(name = 'Jugador', playerId = '000') {
     highScore = leaderboard.length > 0 ? leaderboard[0].score : 0;
     saveLeaderboard();
     updateHighScoreDisplay();
-    renderAllLeaderboards();
 }
 
 function sanitizePlayerName(value) {
@@ -648,7 +622,6 @@ function openStartScreen() {
     if (pauseOverlayEl) {
         pauseOverlayEl.classList.remove('active');
     }
-    renderAllLeaderboards();
     setTimeout(resizeCanvas, 80);
 }
 
@@ -1250,7 +1223,6 @@ if (playerNameInputEl) {
 
 // Iniciar juego
 updateHighScoreDisplay();
-renderAllLeaderboards();
 const lastAccess = loadLastAccess();
 if (playerNameInputEl && lastAccess.name) {
     playerNameInputEl.value = lastAccess.name;
