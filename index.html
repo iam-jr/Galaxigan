@@ -64,18 +64,15 @@
             <h2>GAME OVER</h2>
             <p>Puntuación Final: <span id="finalScore">0</span></p>
             <p>Nivel Alcanzado: <span id="finalLevel">1</span> | Vidas Restantes: <span id="finalLives">0</span></p>
-            <h3>Tabla de Posiciones</h3>
-            <table class="ranking-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Jugador</th>
-                        <th>High Score</th>
-                        <th>Codigo</th>
-                    </tr>
-                </thead>
-                <tbody id="endLeaderboardBody"></tbody>
-            </table>
+            <section class="game-over-instructions" aria-labelledby="gameOverInstructionsTitle">
+                <h3 id="gameOverInstructionsTitle">Instrucciones</h3>
+                <ul>
+                    <li>Mueve la nave con el mouse o el dedo.</li>
+                    <li>Dispara con clic derecho o tocando la pantalla.</li>
+                    <li>Usa las flechas para moverte, ESPACIO para disparar y P para pausar.</li>
+                    <li>Pulsa PAUSA para pausar o reanudar la partida.</li>
+                </ul>
+            </section>
             <button id="restartBtn">Nueva Partida</button>
         </div>
         <div class="instructions">
